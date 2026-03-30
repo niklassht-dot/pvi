@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PVI GmbH — Photovoltaik · Installation · Innovation · Investition</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@700;800&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Spectral', 'serif'],
+                        mono: ['IBM Plex Mono', 'monospace'],
+                        display: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        accent: '#C8970A',
+                        ink: '#1A1714',
+                        muted: '#F4F1EB',
+                        border: 'rgba(26, 23, 20, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for Heading Font (Inter ExtraBold) */
+        h1, h2, h3 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            text-transform: uppercase;
+            line-height: 1.1;
+            letter-spacing: -0.05em;
+        }
+
+        .mono {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        /* Reveal Animation Styles */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Accordion Styles */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, opacity 0.5s ease-out;
+            opacity: 0;
+        }
+        .faq-item.active .faq-content {
+            max-height: 300px;
+            opacity: 1;
+            padding-top: 1.5rem;
+        }
+        .faq-item.active .plus-icon {
+            transform: rotate(45deg);
+        }
+
+        /* Navbar Scroll Effect */
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(26, 23, 20, 0.1);
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-white text-ink font-sans antialiased selection:bg-accent selection:text-white">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 py-6 transition-all duration-300">
+        <div class="max-w-[1400px] mx-auto px-8 md:px-16 flex justify-between items-center">
+            <a href="#" class="font-display text-2xl font-extrabold uppercase tracking-tighter">
+                PV<span class="text-accent">-I</span> GmbH
+            </a>
+            <ul class="hidden md:flex gap-10 list-none">
+                <li><a href="#leistungen" class="mono no-underline text-ink hover:text-accent transition-colors">LEISTUNGEN</a></li>
+                <li><a href="#innovation" class="mono no-underline text-ink hover:text-accent transition-colors">INNOVATION</a></li>
+                <li><a href="#ueber-uns" class="mono no-underline text-ink hover:text-accent transition-colors">ÜBER UNS</a></li>
+                <li><a href="#kontakt" class="mono no-underline text-ink hover:text-accent transition-colors">KONTAKT</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="relative h-screen min-h-[800px] flex items-center overflow-hidden">
+        <div class="absolute inset-0 z-[-1]">
+            <img 
+                src="https://www.photovoltaik-bw.de/fileadmin/_processed_/e/1/csm_Headerbild_e577e981f0.jpg" 
+                alt="Moderne Architektur Solar"
+                class="w-full h-full object-cover"
+            >
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+
+        <div class="max-w-[1400px] mx-auto px-8 md:px-16 w-full">
+            <div class="max-w-3xl text-white">
+                <p class="mono text-white opacity-100 mb-6 drop-shadow-md">Gegründet 2021 — Standort Hamburg</p>
+                <h1 class="text-6xl md:text-[6.5rem] mb-8 drop-shadow-lg">
+                    Nachhaltiger Wert für jede Immobilie.
+                </h1>
+                <p class="text-xl md:text-2xl italic opacity-90 max-w-lg mb-12 drop-shadow-md">
+                    Maßgeschneiderte Photovoltaik-Infrastruktur für anspruchsvolle Hausbesitzer und Gewerbe.
+                </p>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="absolute bottom-16 left-1/2 -translate-x-1/2 w-[calc(100%-4rem)] max-w-[1200px] bg-white p-8 grid grid-cols-1 md:grid-cols-[1fr_1fr_1fr_auto] gap-8 rounded shadow-2xl text-ink">
+                <div class="flex flex-col gap-2">
+                    <label class="mono">Immobilientyp</label>
+                    <select class="w-full border-none border-b border-border py-2 focus:ring-0 focus:border-accent cursor-pointer bg-transparent outline-none">
+                        <option>Einfamilienhaus</option>
+                        <option>Gewerbeobjekt</option>
+                        <option>Mehrfamilienhaus (Mieterstrom)</option>
+                    </select>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label class="mono">Technologie</label>
+                    <select class="w-full border-none border-b border-border py-2 focus:ring-0 focus:border-accent cursor-pointer bg-transparent outline-none">
+                        <option>PV-Anlage (Strom)</option>
+                        <option>PVT-Hybrid (Strom + Wärme)</option>
+                        <option>V2G Ladeinfrastruktur</option>
+                    </select>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label class="mono">Region</label>
+                    <select class="w-full border-none border-b border-border py-2 focus:ring-0 focus:border-accent cursor-pointer bg-transparent outline-none">
+                        <option>Hamburg / Mitte</option>
+                        <option>Schleswig-Holstein</option>
+                        <option>Niedersachsen</option>
+                    </select>
+                </div>
+                <button class="bg-ink text-white px-10 py-4 font-display font-bold hover:bg-accent transition-colors uppercase">
+                    ANFRAGE STARTEN
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intro Stats -->
+    <section id="ueber-uns" class="py-32 border-b border-border reveal">
+        <div class="max-w-[1400px] mx-auto px-8 md:px-16">
+            <div class="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-24 items-center">
+                <div class="flex flex-col gap-12">
+                    <div class="flex flex-col gap-2">
+                        <span class="mono text-accent">Projekt-Historie</span>
+                        <h2 class="text-6xl text-accent">350+</h2>
+                        <p class="text-lg opacity-70">Realisierte Anlagen im norddeutschen Raum.</p>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <span class="mono text-accent">Kundenzufriedenheit</span>
+                        <h2 class="text-6xl text-accent">99%</h2>
+                        <p class="text-lg opacity-70">Wartung, Planung & Betrieb aus einer Hand.</p>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <span class="mono text-accent">Expertise</span>
+                        <h2 class="text-6xl text-accent">DGS</h2>
+                        <p class="text-lg opacity-70">Zertifizierte Solarfachberatung durch Helen Bannister.</p>
+                    </div>
+                </div>
+                <div class="relative h-[500px] rounded overflow-hidden group">
+                    <img 
+                        src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1200" 
+                        alt="Office"
+                        class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                    >
+                    <div class="absolute bottom-8 left-8 p-6 bg-black/60 backdrop-blur-md text-white max-w-xs">
+                        <p class="text-sm italic mb-4">"Wir betrachten Immobilien als Ganzes. Unsere Vision ist die vollständige Energieautarkie für Hamburg."</p>
+                        <span class="mono text-xs">— Helen Bannister, CEO</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leistungen -->
+    <section id="leistungen" class="py-32 border-b border-border reveal">
+        <div class="max-w-[1400px] mx-auto px-8 md:px-16">
+            <div class="max-w-xl mb-16">
+                <span class="mono mb-4 block">Der Kernprozess</span>
+                <h2 class="text-4xl md:text-5xl mb-4">Planung. Bau. Betrieb.<br>In drei Schritten zur Autarkie.</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Phase 01 -->
+                <div class="border border-border p-8 hover:border-accent hover:bg-muted transition-all duration-500 group">
+                    <div class="h-64 bg-muted mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <span class="mono mb-4 block text-accent">Phase 01</span>
+                    <h3 class="text-3xl mb-4">Planung & Analyse</h3>
+                    <p class="opacity-70 leading-relaxed">DGS-zertifizierte Beratung inkl. Wirtschaftlichkeitsanalyse und bis zu 3 Angebotsvarianten.</p>
+                </div>
+                <!-- Phase 02 -->
+                <div class="border border-border p-8 hover:border-accent hover:bg-muted transition-all duration-500 group">
+                    <div class="h-64 bg-muted mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <span class="mono mb-4 block text-accent">Phase 02</span>
+                    <h3 class="text-3xl mb-4">Installation</h3>
+                    <p class="opacity-70 leading-relaxed">Professionelle Umsetzung durch unser Partner-Netzwerk. Inkl. PVT-Hybrid und Ladeinfrastruktur.</p>
+                </div>
+                <!-- Phase 03 -->
+                <div class="border border-border p-8 hover:border-accent hover:bg-muted transition-all duration-500 group">
+                    <div class="h-64 bg-muted mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <span class="mono mb-4 block text-accent">Phase 03</span>
+                    <h3 class="text-3xl mb-4">Wartung & Support</h3>
+                    <p class="opacity-70 leading-relaxed">Langfristiges Monitoring und technische Inspektion (alle 4 Jahre empfohlen) für maximale Erträge.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expertise (Dark Section) -->
+    <section id="innovation" class="py-32 bg-ink text-white reveal">
+        <div class="max-w-[1400px] mx-auto px-8 md:px-16">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-16">
+                <h2 class="text-4xl md:text-5xl max-w-2xl">Innovative Lösungen für moderne Energiesysteme.</h2>
+                <a href="#" class="mono text-accent hover:opacity-80 transition-opacity flex items-center gap-2">
+                    Alle Lösungen ansehen <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="h-[600px] relative overflow-hidden p-8 flex items-end group">
+                    <img src="https://images.unsplash.com/photo-1594818379496-da1e345b0ded?auto=format&fit=crop&q=80&w=800" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+                    <div class="relative z-10">
+                        <span class="mono mb-2 block">Innovation</span>
+                        <h3 class="text-3xl mb-2">PVT-Hybrid</h3>
+                        <p class="text-sm opacity-80">Kombination aus Strom- und Wärmeerzeugung in einem Modul.</p>
+                    </div>
+                </div>
+                <div class="h-[600px] relative overflow-hidden p-8 flex items-end group">
+                    <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&q=80&w=800" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+                    <div class="relative z-10">
+                        <span class="mono mb-2 block">Mobilität</span>
+                        <h3 class="text-3xl mb-2">V2G & E-Auto</h3>
+                        <p class="text-sm opacity-80">Das Elektroauto als bidirektionaler Speicher für Ihr Haus.</p>
+                    </div>
+                </div>
+                <div class="h-[600px] relative overflow-hidden p-8 flex items-end group">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+                    <div class="relative z-10">
+                        <span class="mono mb-2 block">Gewerbe</span>
+                        <h3 class="text-3xl mb-2">Mieterstrom</h3>
+                        <p class="text-sm opacity-80">Skalierbare Modelle für Mehrfamilienhäuser und Quartiere.</p>
+                    </div>
+                </div>
+                <div class="h-[600px] relative overflow-hidden p-8 flex items-end group">
+                    <img src="https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&q=80&w=800" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+                    <div class="relative z-10">
+                        <span class="mono mb-2 block">Resilienz</span>
+                        <h3 class="text-3xl mb-2">Notfallstrom</h3>
+                        <p class="text-sm opacity-80">Vollständige Absicherung gegen Netz-Blackouts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-32 border-b border-border reveal">
+        <div class="max-w-[1400px] mx-auto px-8 md:px-16">
+            <div class="text-center mb-16">
+                <span class="mono mb-4 block">Häufige Fragen</span>
+                <h2 class="text-4xl md:text-5xl">Wissenswertes zur Solarenergie</h2>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item border-b border-border py-8 cursor-pointer group">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-2xl font-display uppercase">Was ist der Vorteil von PVT-Anlagen?</h3>
+                        <i data-lucide="plus" class="plus-icon w-6 h-6 transition-transform duration-300"></i>
+                    </div>
+                    <div class="faq-content">
+                        <p class="text-lg opacity-80 max-w-2xl">PVT-Kollektoren erzeugen gleichzeitig Strom und Wärme. Sie kühlen die Solarzellen aktiv, was deren Effizienz steigert, und liefern gleichzeitig thermische Energie für Ihre Heizung oder Warmwasserbereitung.</p>
+                    </div>
+                </div>
+                <!-- FAQ Item 2 -->
+                <div class="faq-item border-b border-border py-8 cursor-pointer group">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-2xl font-display uppercase">Bietet PVI auch Mieterstrom-Modelle an?</h3>
+                        <i data-lucide="plus" class="plus-icon w-6 h-6 transition-transform duration-300"></i>
+                    </div>
+                    <div class="faq-content">
+                        <p class="text-lg opacity-80 max-w-2xl">Ja, wir spezialisieren uns auf ganzheitliche Mieterstromkonzepte für Immobilienbesitzer in Hamburg, inkl. Messkonzepten und Abrechnungs-Support.</p>
+                    </div>
+                </div>
+                <!-- FAQ Item 3 -->
+                <div class="faq-item border-b border-border py-8 cursor-pointer group">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-2xl font-display uppercase">Wie oft muss eine Anlage gewartet werden?</h3>
+                        <i data-lucide="plus" class="plus-icon w-6 h-6 transition-transform duration-300"></i>
+                    </div>
+                    <div class="faq-content">
+                        <p class="text-lg opacity-80 max-w-2xl">Wir empfehlen eine technische Inspektion und Reinigung alle 4 Jahre, um die Leistungsgarantie und Effizienz Ihrer Investition langfristig zu sichern.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="kontakt" class="bg-ink text-white py-24">
+        <div class="max-w-[1400px] mx-auto px-8 md:px-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16">
+                <div>
+                    <div class="font-display text-2xl font-extrabold uppercase tracking-tighter mb-6">
+                        PV<span class="text-accent">-I</span> GmbH
+                    </div>
+                    <p class="text-sm opacity-60 leading-relaxed">
+                        Ihr Partner für intelligente Photovoltaik-Infrastruktur in Hamburg und Norddeutschland.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-accent font-display uppercase mb-8">Leistungen</h4>
+                    <ul class="flex flex-col gap-4 list-none opacity-60 text-sm p-0">
+                        <li>PV-Anlagen</li>
+                        <li>PVT-Hybrid</li>
+                        <li>V2G Lösungen</li>
+                        <li>Förderberatung</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-accent font-display uppercase mb-8">Unternehmen</h4>
+                    <ul class="flex flex-col gap-4 list-none opacity-60 text-sm p-0">
+                        <li>Über uns</li>
+                        <li>Team</li>
+                        <li>Referenzen</li>
+                        <li>Impressum</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-accent font-display uppercase mb-8">Kontakt</h4>
+                    <ul class="flex flex-col gap-4 list-none opacity-60 text-sm p-0">
+                        <li>Zimmerstr. 43, 22085 Hamburg</li>
+                        <li>+49 40 21 09 19 09-0</li>
+                        <li>projekte@pv-i.de</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-24 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between gap-4 opacity-30 text-xs">
+                <p>© 2025 PVI GmbH. Alle Rechte vorbehalten.</p>
+                <p>HRB 167523 Hamburg</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        // Reveal Animation on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // FAQ Accordion Functionality
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Close all other items
+                document.querySelectorAll('.faq-item').forEach(otherItem => {
+                    otherItem.classList.remove('active');
+                });
+
+                // Toggle current item
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
